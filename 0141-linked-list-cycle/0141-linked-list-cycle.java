@@ -11,16 +11,14 @@
  */
 public class Solution {
     public boolean hasCycle(ListNode head) {
-        ListNode slow = head;
-        ListNode fast = head;
-
-        while(fast!=null && fast.next!=null){
-            slow = slow.next;
-            fast = fast.next.next;
-
-            if(slow == fast){
+        HashSet<ListNode> set = new HashSet<>();
+        ListNode curr = head;
+        while(curr!=null){
+            if(set.contains(curr)){
                 return true;
             }
+            set.add(curr);
+            curr = curr.next;
         }
         return false;
     }
