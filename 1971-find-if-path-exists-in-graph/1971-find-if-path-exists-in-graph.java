@@ -11,18 +11,17 @@ class Solution {
             adj.get(u).add(v);
             adj.get(v).add(u);
         }
+
         int[] vis = new int[n];
         Queue<Integer> q = new LinkedList<>();
-
-        vis[source] = 1;
+        
         q.add(source);
+        vis[source] = 1;
 
         while(!q.isEmpty()){
             int node = q.poll();
 
-            if(node == destination){
-                return true;
-            }
+            if(node == destination)return true;
 
             for(int i:adj.get(node)){
                 if(vis[i]==0){
