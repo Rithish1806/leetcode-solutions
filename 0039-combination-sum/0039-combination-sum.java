@@ -7,15 +7,17 @@ class Solution {
     }
 
     public void f(int i,int target,List<Integer> temp,int[] arr,List<List<Integer>> ans){
-        if(target == 0){
+        if(target==0){
             ans.add(new ArrayList<>(temp));
             return;
         }
-        if(i >= arr.length)return;
+        if(i>=arr.length){
+            return;
+        }
         //pick
         if(arr[i]<=target){
             temp.add(arr[i]);
-            f(i,target - arr[i],temp,arr,ans);
+            f(i,target-arr[i],temp,arr,ans);
             temp.remove(temp.size()-1);
         }
         //not pick
