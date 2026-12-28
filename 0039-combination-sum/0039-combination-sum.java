@@ -11,7 +11,7 @@ class Solution {
             ans.add(new ArrayList<>(temp));
             return;
         }
-        if(i == arr.length)return;
+        if(i >= arr.length)return;
         //pick
         if(arr[i]<=target){
             temp.add(arr[i]);
